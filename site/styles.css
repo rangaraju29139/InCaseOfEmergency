@@ -91,3 +91,34 @@
   .bike-contact-row{grid-template-columns:5mm minmax(0,1fr) auto!important;gap:.6mm!important;padding:.65mm 0!important}
   .bike-contact-number{font-size:3.7pt!important}.bike-contact-row strong{font-size:4.2pt!important}.bike-contact-row div span{font-size:3.5pt!important}.bike-contact-row a,.bike-contact-row .empty-value{font-size:3.8pt!important;white-space:nowrap!important}
 }
+
+/* Compact card spacing and focused profile landing pages */
+.person-card .qr-wrap{margin:5px 0 5px}
+.person-card .portrait-photo-wrap{width:56px;height:63px;margin-bottom:3px}
+.person-card .identity-details h2{margin-bottom:2px}
+.person-card .field-value{margin-top:0}
+.card-footer{margin-top:auto}
+.bike-owner-contact{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px;padding:5px 8px;margin:0 0 5px;border:1px solid #c7aa60;border-radius:7px;background:#fff8e7;color:#173f33}
+.bike-owner-contact span{grid-column:1/-1;font-size:6px;line-height:1.1;letter-spacing:.08em;font-weight:900;color:#8c563a}
+.bike-owner-contact strong{font-size:8px;line-height:1.2}
+.bike-owner-contact a{font-size:9px;font-weight:900;color:#173f33;text-decoration:none}
+.bike-card .qr-wrap{margin:3px 0 4px}
+.bike-card .qr-image{width:94px;height:94px}
+.bike-contact-title{font-size:7px;padding:4px 7px}
+.bike-contact-row{padding:3px 0}
+.bike-card .card-footer{margin-top:5px}
+body[data-profile-view] .hero,
+body[data-profile-view] .urgent,
+body[data-profile-view] .section-heading:not(.details-heading),
+body[data-profile-view] #cards,
+body[data-profile-view] footer,
+body[data-profile-view] .details-heading{display:none!important}
+body[data-profile-view] main{max-width:760px}
+body[data-profile-view] .details{display:block;padding-top:12px}
+body[data-profile-view] .detail-panel{display:none}
+body[data-profile-view="rangaraju"] #rangaraju-details,
+body[data-profile-view="lekhana"] #lekhana-details,
+body[data-profile-view="bike"] #bike-details{display:block}
+body[data-profile-view] #bike-details{grid-column:auto}
+
+@media(max-width:640px){.cards{grid-template-columns:1fr}.card-item{width:100%}.id-card{width:min(100%,258px);padding:14px 13px 11px;border-radius:17px}.qr-image{width:92px;height:92px}.bike-card .qr-image{width:94px;height:94px}.portrait-photo-wrap{width:56px;height:63px}}

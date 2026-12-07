@@ -148,6 +148,12 @@
       "display": "",
       "tel": ""
     },
+    "ownerContact": {
+      "name": "Rangaraju",
+      "label": "OWNER PHONE NUMBER",
+      "phone": "+919154644777",
+      "tel": ""
+    },
     "emergencyContacts": [
       {
         "number": 1,
