@@ -1,27 +1,29 @@
 # InCaseOfEmergency
 
-Three public emergency cards: Rangaraju, Lekhana, and a motorcycle sticker that directs people to Rangaraju and his emergency contacts. Each card has its own QR code and a print button.
+A public GitHub Pages emergency site with credit-card-sized print layouts for Rangaraju, Lekhana, and Rangaraju's motorcycle. All displayed profile details and document links are driven by `site/data/emergency.json`.
 
-## Where to enter details
+## Edit contacts and details
 
-Edit `site/index.html` in a text editor. Search for the `EDIT HERE` comments to jump to each section.
+Edit `site/data/emergency.json`:
 
-- Rangaraju's photo placeholder is at line 27 and phone number at line 28. His emergency contacts 1, 2, and 3 are at lines 32–37.
-- Lekhana's photo placeholder is at line 48 and phone number at line 49. Her emergency contacts 1, 2, and 3 are at lines 53–58.
-- The bike model or registration and Rangaraju's phone are at lines 70–71. Bike emergency contacts 1, 2, and 3 are at lines 75–80.
+| Person / use | JSON location | Fields to fill |
+| --- | --- | --- |
+| Rangaraju's card and profile | `profiles[0]` | `phone.display`, `phone.tel`, `emergencyContacts` |
+| Lekhana's card and profile | `profiles[1]` | `phone.display`, `phone.tel`, `emergencyContacts` |
+| Bike details | `bike` | `makeModel`, `registration`; bike card uses Rangaraju's phone and contact 1 |
 
-For each contact, replace `[Name]`, `[Relationship]`, and `[Phone]`. Also put the same number in the empty `href="tel:"` so it can be tapped to call, for example `href="tel:+911234567890"`. To add a fourth contact, copy one `<div class="contact">…</div>` row, change its number to `04`, and place it after contact 3.
+Each `emergencyContacts` array already has contacts 1, 2, and 3. Fill each contact's `name`, `relation`, `phone`, and `tel`. Use a full international number in `tel`, such as `+911234567890`. The printable cards show contact 1; the page shows all three. To add contact 4, copy a contact object and change its `number` to `4`.
 
-To add a photo, put the image file in `site/` and replace that person's `div.photo-slot` with `<img class="photo-slot" src="rangaraju.jpg" alt="Rangaraju">` (use `lekhana.jpg` for Lekhana).
+## Documents and photos
 
-## Privacy
+The document entries in the JSON point to copies under `site/documents/`. Replace a file there and update its `file` path in the JSON to add or change a document. Rangaraju's profile photo is `site/media/rangaraju-photo.jpg`; the JSON `photo` field points to it.
 
-GitHub Pages and this repository are public. Anyone who scans a card or has the link can see its information. Add only details and photos you are comfortable sharing publicly. Do not add identity documents, full medical records, home address, or account details. The `bike related docs/`, `lekhana/`, and `rangaraju docs/` folders are not published; Pages deploys only `site/`.
+**Privacy:** GitHub Pages and this repository are public. The Aadhaar, passport, driving licence, insurance, and motorcycle document files linked here are accessible to anyone with the site URL or QR code. Do not put this link or QR code somewhere if you do not want those documents to be public.
 
-## Print
+## Print and QR
 
-Open the page and select **Print Rangaraju's card**, **Print Lekhana's card**, or **Print bike sticker**. Each button prints only that card at a compact label size. The bike QR opens the motorcycle card section; the other QR codes open each person's card.
+Open the site and choose **Print Rangaraju card**, **Print Lekhana card**, or **Print bike sticker**. Each is formatted to 85.6 × 53.98 mm (standard ID-1 / credit-card dimensions). The larger, high-contrast QR on every card opens the site home page. Leave clear space around the QR and print at 100% / actual size.
 
-## Publish with GitHub Pages
+## Publish
 
-The workflow in `.github/workflows/pages.yml` deploys only `site/` on pushes to `master` or `main`. In GitHub repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The site URL is `https://rangaraju29139.github.io/InCaseOfEmergency/`.
+The workflow in `.github/workflows/pages.yml` publishes only `site/` on pushes to `master` or `main`, as a static HTML site. The Pages URL is `https://rangaraju29139.github.io/InCaseOfEmergency/`.

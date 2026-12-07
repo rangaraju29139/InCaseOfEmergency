@@ -3,95 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123b35">
-  <meta name="description" content="Emergency ID cards for Rangaraju, Lekhana, and their motorcycle.">
-  <title>In Case of Emergency | Rangaraju &amp; Lekhana</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="theme-color" content="#143d32">
+  <meta name="description" content="Emergency contacts and important documents for Rangaraju, Lekhana, and their motorcycle.">
+  <title>In Case of Emergency</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
 </head>
 <body>
   <main>
     <header class="hero">
-      <p class="eyebrow">PERSONAL EMERGENCY CARDS</p>
-      <h1>Here to help, when it matters.</h1>
-      <p class="intro">Scan a card to reach the right person or their emergency contacts.</p>
+      <div class="hero-copy"><p class="eyebrow">PERSONAL EMERGENCY INFORMATION</p><h1>In case of emergency</h1><p class="intro">Please scan the card, contact us, and use the documents below if needed.</p></div>
+      <div class="hero-seal" aria-hidden="true"><span>ICE</span><small>READY<br>TO HELP</small></div>
     </header>
-
-    <div class="urgent"><span class="urgent-label">URGENT</span><span>Call India's emergency number</span><a href="tel:112">112</a></div>
-
-    <section class="cards" aria-label="Emergency cards">
-      <!-- EDIT HERE: Rangaraju's photo, phone number, and contacts 1–3. -->
-      <article class="id-card" id="rangaraju" aria-labelledby="rangaraju-name">
-        <div class="card-top"><span>IN CASE OF EMERGENCY</span><span class="card-mark">ICE</span></div>
-        <p class="scan-instruction">Please scan the QR and contact</p>
-        <div class="identity">
-          <div class="photo-slot" role="img" aria-label="Space for Rangaraju's photo"><span>ADD PHOTO</span></div>
-          <div class="identity-details"><p class="eyebrow">CARDHOLDER</p><h2 id="rangaraju-name">Rangaraju</h2><p class="field-label">PHONE NUMBER</p><p class="field-value"><a href="tel:">[Enter number]</a></p></div>
-        </div>
-        <section class="contacts" aria-label="Rangaraju emergency contacts">
-          <h3>Emergency contacts</h3>
-          <!-- Contact 1: replace name, relation, phone, and tel: value. -->
-          <div class="contact"><span class="contact-number">01</span><div><strong>[Name]</strong><span class="relation">[Relationship]</span></div><a href="tel:">[Phone]</a></div>
-          <!-- Contact 2: replace name, relation, phone, and tel: value. -->
-          <div class="contact"><span class="contact-number">02</span><div><strong>[Name]</strong><span class="relation">[Relationship]</span></div><a href="tel:">[Phone]</a></div>
-          <!-- Contact 3: replace name, relation, phone, and tel: value. -->
-          <div class="contact"><span class="contact-number">03</span><div><strong>[Name]</strong><span class="relation">[Relationship]</span></div><a href="tel:">[Phone]</a></div>
-        </section>
-        <div class="qr-panel"><img src="qr-rangaraju.png" alt="QR code for Rangaraju's emergency card"><p>Scan to view<br>Rangaraju's contacts</p></div>
-        <button class="print-button" type="button" onclick="printCard('rangaraju')">Print Rangaraju's card</button>
-      </article>
-
-      <!-- EDIT HERE: Lekhana's photo, phone number, and contacts 1–3. -->
-      <article class="id-card" id="lekhana" aria-labelledby="lekhana-name">
-        <div class="card-top"><span>IN CASE OF EMERGENCY</span><span class="card-mark">ICE</span></div>
-        <p class="scan-instruction">Please scan the QR and contact</p>
-        <div class="identity">
-          <div class="photo-slot" role="img" aria-label="Space for Lekhana's photo"><span>ADD PHOTO</span></div>
-          <div class="identity-details"><p class="eyebrow">CARDHOLDER</p><h2 id="lekhana-name">Lekhana</h2><p class="field-label">PHONE NUMBER</p><p class="field-value"><a href="tel:">[Enter number]</a></p></div>
-        </div>
-        <section class="contacts" aria-label="Lekhana emergency contacts">
-          <h3>Emergency contacts</h3>
-          <!-- Contact 1: replace name, relation, phone, and tel: value. -->
-          <div class="contact"><span class="contact-number">01</span><div><strong>[Name]</strong><span class="relation">[Relationship]</span></div><a href="tel:">[Phone]</a></div>
-          <!-- Contact 2: replace name, relation, phone, and tel: value. -->
-          <div class="contact"><span class="contact-number">02</span><div><strong>[Name]</strong><span class="relation">[Relationship]</span></div><a href="tel:">[Phone]</a></div>
-          <!-- Contact 3: replace name, relation, phone, and tel: value. -->
-          <div class="contact"><span class="contact-number">03</span><div><strong>[Name]</strong><span class="relation">[Relationship]</span></div><a href="tel:">[Phone]</a></div>
-        </section>
-        <div class="qr-panel"><img src="qr-lekhana.png" alt="QR code for Lekhana's emergency card"><p>Scan to view<br>Lekhana's contacts</p></div>
-        <button class="print-button" type="button" onclick="printCard('lekhana')">Print Lekhana's card</button>
-      </article>
-
-      <!-- EDIT HERE: Bike information, Rangaraju's number, and contacts 1–3. -->
-      <article class="id-card bike-card" id="bike" aria-labelledby="bike-title">
-        <div class="card-top"><span>MOTORCYCLE • EMERGENCY CONTACT</span><span class="card-mark bike-mark">BIKE</span></div>
-        <p class="scan-instruction">Bike issue? Please scan &amp; contact Rangaraju</p>
-        <div class="bike-details">
-          <p class="eyebrow">RIDER / OWNER</p><h2 id="bike-title">Rangaraju</h2>
-          <p class="bike-meta"><strong>Bike</strong> [Add model / registration]</p>
-          <p class="bike-phone"><span>CALL RANGARAJU</span><a href="tel:">[Enter phone number]</a></p>
-        </div>
-        <section class="contacts bike-contacts" aria-label="Motorcycle emergency contacts">
-          <h3>If you can't reach Rangaraju</h3>
-          <!-- Contact 1: replace name, relation, phone, and tel: value. -->
-          <div class="contact"><span class="contact-number">01</span><div><strong>[Name]</strong><span class="relation">[Relationship]</span></div><a href="tel:">[Phone]</a></div>
-          <!-- Contact 2: replace name, relation, phone, and tel: value. -->
-          <div class="contact"><span class="contact-number">02</span><div><strong>[Name]</strong><span class="relation">[Relationship]</span></div><a href="tel:">[Phone]</a></div>
-          <!-- Contact 3: replace name, relation, phone, and tel: value. -->
-          <div class="contact"><span class="contact-number">03</span><div><strong>[Name]</strong><span class="relation">[Relationship]</span></div><a href="tel:">[Phone]</a></div>
-        </section>
-        <div class="qr-panel"><img src="qr-bike.png" alt="QR code for Rangaraju's motorcycle emergency contact card"><p>Scan to reach<br>Rangaraju &amp; contacts</p></div>
-        <button class="print-button" type="button" onclick="printCard('bike')">Print bike sticker</button>
-      </article>
-    </section>
-
-    <footer><p>These cards are public to anyone with the link. Add only information you are comfortable sharing publicly.</p></footer>
+    <div class="urgent"><span class="urgent-label">URGENT</span><span>India emergency number</span><a href="tel:+91112">112</a></div>
+    <section class="section-heading"><div><p class="eyebrow">PRINTABLE • ID-1 FORMAT</p><h2>Emergency cards</h2></div><p>Each card prints at credit-card size. Keep the QR clear and unobstructed.</p></section>
+    <div id="cards" class="cards" aria-live="polite"><p class="loading">Loading emergency cards…</p></div>
+    <section class="section-heading details-heading"><div><p class="eyebrow">SCAN FOR THE FULL DETAILS</p><h2>Contacts &amp; documents</h2></div><p>Tap a document to open it. Contact details can be edited in the JSON file.</p></section>
+    <div id="details" class="details" aria-live="polite"><p class="loading">Loading contact details and documents…</p></div>
+    <footer><p>Private information is hosted publicly on GitHub Pages and can be accessed by anyone with the link or QR code.</p></footer>
   </main>
-  <script>
-    function printCard(id) {
-      document.body.dataset.printCard = id;
-      window.print();
-    }
-    window.addEventListener('afterprint', () => delete document.body.dataset.printCard);
-  </script>
+  <div id="error" class="error" role="alert" hidden>Emergency details did not load. Please check the JSON file and reload this page.</div>
 </body>
 </html>

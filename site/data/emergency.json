@@ -1,0 +1,51 @@
+{
+  "siteTitle": "In Case of Emergency",
+  "emergencyNumber": { "label": "India emergency number", "display": "112", "tel": "+91112" },
+  "siteUrl": "https://rangaraju29139.github.io/InCaseOfEmergency/",
+  "profiles": [
+    {
+      "id": "rangaraju",
+      "name": "Rangaraju",
+      "photo": "./media/rangaraju-photo.jpg",
+      "phone": { "display": "", "tel": "" },
+      "emergencyContacts": [
+        { "number": 1, "name": "", "relation": "", "phone": "", "tel": "" },
+        { "number": 2, "name": "", "relation": "", "phone": "", "tel": "" },
+        { "number": 3, "name": "", "relation": "", "phone": "", "tel": "" }
+      ],
+      "documents": [
+        { "title": "Aadhaar card", "category": "Identity", "file": "./documents/rangaraju/aadhaar.pdf", "type": "PDF" },
+        { "title": "Passport", "category": "Identity", "file": "./documents/rangaraju/passport.pdf", "type": "PDF" },
+        { "title": "Driving licence", "category": "Identity", "file": "./documents/rangaraju/driving-license.jpg", "type": "Image" },
+        { "title": "Health insurance", "category": "Insurance", "file": "./documents/rangaraju/health-insurance.pdf", "type": "PDF" },
+        { "title": "Life insurance policy", "category": "Insurance", "file": "./documents/rangaraju/life-insurance-policy.pdf", "type": "PDF" }
+      ]
+    },
+    {
+      "id": "lekhana",
+      "name": "Lekhana",
+      "photo": "",
+      "phone": { "display": "", "tel": "" },
+      "emergencyContacts": [
+        { "number": 1, "name": "", "relation": "", "phone": "", "tel": "" },
+        { "number": 2, "name": "", "relation": "", "phone": "", "tel": "" },
+        { "number": 3, "name": "", "relation": "", "phone": "", "tel": "" }
+      ],
+      "documents": [
+        { "title": "Aadhaar card", "category": "Identity", "file": "./documents/lekhana/aadhaar.pdf", "type": "PDF" },
+        { "title": "Health insurance", "category": "Insurance", "file": "./documents/lekhana/health-insurance.pdf", "type": "PDF" }
+      ]
+    }
+  ],
+  "bike": {
+    "id": "bike",
+    "name": "Rangaraju's motorcycle",
+    "ownerProfileId": "rangaraju",
+    "makeModel": "",
+    "registration": "",
+    "documents": [
+      { "title": "KTM 390 registration certificate", "category": "Motorcycle", "file": "./documents/bike/ktm-390-registration.pdf", "type": "PDF" },
+      { "title": "Motorcycle insurance", "category": "Motorcycle", "file": "./documents/bike/bike-insurance.pdf", "type": "PDF" }
+    ]
+  }
+}
