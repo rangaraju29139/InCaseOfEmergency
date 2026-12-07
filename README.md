@@ -1,17 +1,15 @@
 # InCaseOfEmergency
 
-A small GitHub Pages site for emergency contacts and carefully selected information that may help someone assist you.
+A public GitHub Pages site with separate emergency ID cards for Rangaraju and Lekhana. Each card has space for a portrait, the person's phone number, two emergency contacts, and a QR code that opens that person's section.
 
 ## Privacy
 
-GitHub Pages is public. Anyone who scans the QR code or has the link can view this page. Treat the page and this repository as public: do not add identity documents, full medical records, home address, account details, or anything you would not want exposed. The `bike related docs/` folder stays outside the published site; the Pages workflow publishes only `site/`.
+GitHub Pages and this repository are public. Anyone who scans a card or has the link can see the information. Add only the details and photos you are comfortable sharing publicly. Do not add identity documents, full medical records, home address, or account details. The `bike related docs/`, `lekhana/`, and `rangaraju docs/` folders are not published; Pages deploys only `site/`.
 
-## Personalize the page
+## Personalize the cards
 
-Edit `site/index.html`. Replace the contact placeholders and add only emergency details you are comfortable sharing publicly. Check phone links and spelling on a phone before sharing the QR code.
+Edit `site/index.html` to replace each phone and emergency-contact placeholder. To add a portrait, copy the image into `site/` and replace that person's `div.photo-slot` with an image such as `<img class="photo-slot" src="rangaraju.jpg" alt="Rangaraju">`. The QR images in `site/` point to the matching card anchor on the Pages site. `QR-Code.png` at the repository root points to the site home page.
 
 ## Publish with GitHub Pages
 
-The workflow in `.github/workflows/pages.yml` deploys the `site/` folder when changes are pushed to `master` or `main`. In the GitHub repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. After the first successful workflow run, the site URL will be `https://rangaraju29139.github.io/InCaseOfEmergency/`.
-
-The QR code in `QR-Code.png` points to that Pages URL. It will work once Pages is enabled and the deployment succeeds.
+The workflow in `.github/workflows/pages.yml` deploys only the `site/` folder on pushes to `master` or `main`. In GitHub repository settings, set **Pages → Build and deployment → Source** to **GitHub Actions**. The Pages URL is `https://rangaraju29139.github.io/InCaseOfEmergency/`.

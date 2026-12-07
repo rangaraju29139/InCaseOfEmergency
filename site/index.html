@@ -4,38 +4,52 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#123b35">
-  <meta name="description" content="Emergency contacts and essential information for first responders.">
-  <title>In Case of Emergency</title>
+  <meta name="description" content="Emergency ID cards and contact information for Rangaraju and Lekhana.">
+  <title>Emergency ID Cards | Rangaraju &amp; Lekhana</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <main>
     <header class="hero">
       <p class="eyebrow">EMERGENCY INFORMATION</p>
-      <h1>In Case of Emergency</h1>
-      <p class="intro">If I need help, please contact the people listed below.</p>
+      <h1>Rangaraju &amp; Lekhana</h1>
+      <p class="intro">Each card has a personal QR code for quick access to emergency contact details.</p>
     </header>
-
-    <section class="card urgent" aria-labelledby="call-heading">
-      <h2 id="call-heading">If this is an emergency</h2>
-      <p>Call your local emergency number first.</p>
-      <p class="local-number">India: <a href="tel:112">112</a></p>
+    <section class="urgent" aria-labelledby="call-heading">
+      <h2 id="call-heading">Need urgent help?</h2>
+      <p>Call India's emergency number: <a href="tel:112">112</a></p>
     </section>
-
-    <section class="card" aria-labelledby="contacts-heading">
-      <h2 id="contacts-heading">Emergency contacts</h2>
-      <p class="placeholder">Add the names and phone numbers of trusted contacts before publishing.</p>
-      <div class="contact"><h3>Primary contact</h3><p>[Name]</p><p><a href="tel:">[Phone number]</a></p></div>
-      <div class="contact"><h3>Alternate contact</h3><p>[Name]</p><p><a href="tel:">[Phone number]</a></p></div>
+    <section class="cards" aria-label="Emergency ID cards">
+      <article class="id-card" id="rangaraju" aria-labelledby="rangaraju-name">
+        <div class="card-top"><span>IN CASE OF EMERGENCY</span><span class="card-mark" aria-hidden="true">ICE</span></div>
+        <p class="scan-instruction">Please scan the QR and contact</p>
+        <div class="identity">
+          <div class="photo-slot" role="img" aria-label="Rangaraju's photo goes here"><span>PHOTO</span></div>
+          <div class="identity-details"><p class="eyebrow">NAME</p><h2 id="rangaraju-name">Rangaraju</h2><p class="field-label">PHONE</p><p class="field-value"><a href="tel:">[Add phone number]</a></p></div>
+        </div>
+        <section class="contacts" aria-label="Rangaraju emergency contacts">
+          <h3>Emergency contacts</h3>
+          <div class="contact"><strong>Primary</strong><span>[Name]</span><a href="tel:">[Phone number]</a></div>
+          <div class="contact"><strong>Alternate</strong><span>[Name]</span><a href="tel:">[Phone number]</a></div>
+        </section>
+        <div class="card-bottom"><img src="qr-rangaraju.png" alt="QR code for Rangaraju's emergency information"><p>Scan for Rangaraju's emergency information</p></div>
+      </article>
+      <article class="id-card" id="lekhana" aria-labelledby="lekhana-name">
+        <div class="card-top"><span>IN CASE OF EMERGENCY</span><span class="card-mark" aria-hidden="true">ICE</span></div>
+        <p class="scan-instruction">Please scan the QR and contact</p>
+        <div class="identity">
+          <div class="photo-slot" role="img" aria-label="Lekhana's photo goes here"><span>PHOTO</span></div>
+          <div class="identity-details"><p class="eyebrow">NAME</p><h2 id="lekhana-name">Lekhana</h2><p class="field-label">PHONE</p><p class="field-value"><a href="tel:">[Add phone number]</a></p></div>
+        </div>
+        <section class="contacts" aria-label="Lekhana emergency contacts">
+          <h3>Emergency contacts</h3>
+          <div class="contact"><strong>Primary</strong><span>[Name]</span><a href="tel:">[Phone number]</a></div>
+          <div class="contact"><strong>Alternate</strong><span>[Name]</span><a href="tel:">[Phone number]</a></div>
+        </section>
+        <div class="card-bottom"><img src="qr-lekhana.png" alt="QR code for Lekhana's emergency information"><p>Scan for Lekhana's emergency information</p></div>
+      </article>
     </section>
-
-    <section class="card" aria-labelledby="health-heading">
-      <h2 id="health-heading">Important health information</h2>
-      <p class="placeholder">Only add details that could help in an emergency and that you are comfortable making public.</p>
-      <dl><dt>Allergies</dt><dd>[Add or write “None known”]</dd><dt>Medical conditions</dt><dd>[Optional]</dd><dt>Medication</dt><dd>[Optional]</dd></dl>
-    </section>
-
-    <footer><p>Keep this page brief and current. This page is public to anyone with the link.</p></footer>
+    <footer><p>This page is public to anyone with the link. Add only details you are comfortable sharing publicly.</p></footer>
   </main>
 </body>
 </html>
