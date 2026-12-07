@@ -21,7 +21,7 @@ const card = (profile, bike = null) => {
     <p class="scan-instruction">${action}</p>
     ${isBike ? `<div class="bike-identity"><p class="eyebrow">MOTORCYCLE</p><h2>${escapeHTML(bike.makeModel || "Motorcycle")}</h2><p class="plate-label">REGISTRATION NUMBER</p><p class="registration-chip">${escapeHTML(bike.registration || "[Registration]")}</p></div>` : `<div class="portrait-photo-wrap">${profile.photo ? `<img class="photo-slot" src="${escapeHTML(profile.photo)}" alt="${escapeHTML(title)} profile photo">` : `<div class="photo-slot photo-empty" role="img" aria-label="Photo placeholder"><span>ADD PHOTO</span></div>`}</div><div class="identity-details"><p class="eyebrow">CARDHOLDER</p><h2>${escapeHTML(title)}</h2><p class="field-label">PHONE NUMBER</p><p class="field-value">${phoneLink(cardPhone)}</p></div>`}
     <div class="qr-wrap">${qrImage(isBike ? "bike" : profile.id)}<p>SCAN FOR EMERGENCY DETAILS</p></div>
-    <div class="front-contact ${isBike ? "bike-contact" : ""}"><span class="contact-chip">${isBike ? "☎" : "01"}</span><div>${isBike ? `<small>EMERGENCY CONTACT</small>` : ""}<strong>${escapeHTML(firstContact.name || "[Emergency contact name]")}</strong><span>${escapeHTML(firstContact.relation || "[Relationship]")}</span></div>${phoneLink({display:firstContact.phone,tel:firstContact.tel},"[Contact number]")}</div>
+    ${isBike ? `<div class="bike-contact-panel"><div class="bike-contact-title">EMERGENCY CONTACTS</div><div class="bike-contact-list">${cardContacts.slice(0,3).map(contact => `<div class="bike-contact-row"><span class="bike-contact-number">${String(contact.number).padStart(2,"0")}</span><div><strong>${escapeHTML(contact.name || "[Name]")}</strong><span>${escapeHTML(contact.relation || "[Relationship]")}</span></div>${phoneLink({display:contact.phone,tel:contact.tel},"[Contact number]")}</div>`).join("")}</div></div>` : `<div class="front-contact"><span class="contact-chip">01</span><div><strong>${escapeHTML(firstContact.name || "[Emergency contact name]")}</strong><span>${escapeHTML(firstContact.relation || "[Relationship]")}</span></div>${phoneLink({display:firstContact.phone,tel:firstContact.tel},"[Contact number]")}</div>`}
     <div class="card-footer">IN CASE OF EMERGENCY <span>SCAN • CALL • HELP</span></div>
   </article><div class="card-actions"><button class="print-button" type="button" data-download="${isBike ? "bike" : profile.id}">Save card image</button><button class="print-button" type="button" data-print="${isBike ? "bike" : profile.id}">Print</button></div></div>`;
 };
@@ -64,11 +64,11 @@ async function downloadCardImage(key) {
   ctx.textAlign="center"; ctx.fillStyle=isBike?"#8e432f":"#173f33"; roundRect(36,84,468,37,10); ctx.fill();
   ctx.fillStyle="#fff"; ctx.font="800 14px system-ui"; ctx.fillText(isBike?`IN CASE OF EMERGENCY • CONTACT ${contact.name||"RAVITEJA"}`:"IN CASE OF EMERGENCY • PLEASE SCAN",270,108);
   if(isBike){
-    ctx.fillStyle="#7c8a80"; ctx.font="800 13px system-ui"; ctx.fillText("MOTORCYCLE",270,190);
-    ctx.fillStyle="#18392e"; ctx.font="500 30px Georgia"; drawWrapped(ctx,bike.makeModel||"Motorcycle",270,232,460,34,2);
-    ctx.fillStyle="#718078"; ctx.font="800 12px system-ui"; ctx.fillText("REGISTRATION NUMBER",270,296);
-    ctx.fillStyle="#fffdf7"; roundRect(100,308,340,43,9); ctx.fill(); ctx.strokeStyle="#c7aa60"; ctx.lineWidth=2; ctx.stroke();
-    ctx.fillStyle="#463a20"; ctx.font="800 21px ui-monospace,monospace"; ctx.fillText(bike.registration||"[Registration]",270,336);
+    ctx.fillStyle="#7c8a80"; ctx.font="800 13px system-ui"; ctx.fillText("MOTORCYCLE",270,166);
+    ctx.fillStyle="#18392e"; ctx.font="500 30px Georgia"; drawWrapped(ctx,bike.makeModel||"Motorcycle",270,205,460,34,2);
+    ctx.fillStyle="#718078"; ctx.font="800 12px system-ui"; ctx.fillText("REGISTRATION NUMBER",270,264);
+    ctx.fillStyle="#fffdf7"; roundRect(100,276,340,43,9); ctx.fill(); ctx.strokeStyle="#c7aa60"; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle="#463a20"; ctx.font="800 21px ui-monospace,monospace"; ctx.fillText(bike.registration||"[Registration]",270,304);
   } else {
     const photo=profile.photo?await loadImage(profile.photo).catch(()=>null):null;
     ctx.save(); ctx.beginPath(); ctx.arc(270,220,72,0,Math.PI*2); ctx.clip();
@@ -80,16 +80,22 @@ async function downloadCardImage(key) {
     ctx.fillStyle="#718078"; ctx.font="800 12px system-ui"; ctx.fillText("PHONE NUMBER",270,399);
     ctx.fillStyle=phone?.display?"#235a43":"#819087"; ctx.font="700 19px system-ui"; ctx.fillText(phone?.display || "PHONE NUMBER TO BE ADDED",270,424);
   }
-  const qr=await loadImage(qrPath); const qrSize=isBike?210:178, qrY=isBike?380:482;
+  const qr=await loadImage(qrPath); const qrSize=isBike?270:178, qrY=isBike?335:482;
   ctx.fillStyle="#fff"; roundRect((width-qrSize-20)/2,qrY-10,qrSize+20,qrSize+20,14); ctx.fill(); ctx.strokeStyle="#d8dfd5"; ctx.lineWidth=2; ctx.stroke(); ctx.imageSmoothingEnabled=false; ctx.drawImage(qr,(width-qrSize)/2,qrY,qrSize,qrSize); ctx.imageSmoothingEnabled=true;
   ctx.fillStyle="#536a5d"; ctx.font="800 12px system-ui"; ctx.fillText("SCAN FOR EMERGENCY DETAILS",270,qrY+qrSize+27);
   const rowY=qrY+qrSize+47;
   if(isBike){
-    ctx.fillStyle="#f7f1df"; roundRect(36,rowY,468,112,12); ctx.fill(); ctx.strokeStyle="#d8c58a"; ctx.lineWidth=2; ctx.stroke();
-    ctx.fillStyle="#8c563a"; ctx.font="800 12px system-ui"; ctx.fillText("EMERGENCY CONTACT • 01",270,rowY+25);
-    ctx.fillStyle="#173f33"; ctx.font="700 25px Georgia"; ctx.fillText(contact.name||"RaviTeja",270,rowY+58);
-    ctx.fillStyle="#61726b"; ctx.font="14px system-ui"; ctx.fillText(contact.relation||"",270,rowY+79);
-    ctx.fillStyle="#235a43"; ctx.font="800 17px system-ui"; ctx.fillText(contact.phone||"",270,rowY+101);
+    ctx.fillStyle="#fbf7e9"; roundRect(36,rowY,468,145,12); ctx.fill(); ctx.strokeStyle="#d8c58a"; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle="#173f33"; roundRect(36,rowY,468,27,12); ctx.fill(); ctx.fillRect(36,rowY+14,468,13);
+    ctx.fillStyle="#fff"; ctx.font="800 12px system-ui"; ctx.fillText("EMERGENCY CONTACTS",270,rowY+18);
+    contacts.slice(0,3).forEach((person,index)=>{
+      const y=rowY+27+index*39;
+      if(index){ctx.strokeStyle="#e6ddc0";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(48,y);ctx.lineTo(492,y);ctx.stroke();}
+      ctx.fillStyle="#8c563a";ctx.font="800 11px system-ui";ctx.textAlign="left";ctx.fillText(String(person.number).padStart(2,"0"),50,y+23);
+      ctx.fillStyle="#173f33";ctx.font="700 15px system-ui";ctx.fillText(person.name||"Emergency contact",82,y+18);
+      ctx.fillStyle="#61726b";ctx.font="11px system-ui";ctx.fillText(person.relation||"",82,y+33);
+      ctx.textAlign="right";ctx.fillStyle="#235a43";ctx.font="700 12px system-ui";ctx.fillText(person.phone||"",490,y+24);
+    });
   } else {
     ctx.strokeStyle="#dce2d9"; ctx.beginPath(); ctx.moveTo(36,rowY); ctx.lineTo(504,rowY); ctx.stroke();
     ctx.fillStyle="#f1ead4"; roundRect(36,rowY+13,39,30,8); ctx.fill(); ctx.fillStyle="#7e6428"; ctx.font="800 13px system-ui"; ctx.fillText("01",55.5,rowY+33);

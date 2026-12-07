@@ -22,7 +22,7 @@ The document entries in the JSON point to copies under `site/documents/`. Replac
 
 ## Print and QR
 
-Open the site and choose **Save card image** to download a high-resolution, 300 DPI portrait PNG, or choose **Print** for a direct print dialog. Cards are portrait ID-1 / credit-card size (53.98 × 85.6 mm) with a prominent QR code. For print shops, ask them to print at actual size / 100% without cropping. The bike card displays `bike.makeModel`, `bike.registration`, and bike emergency contact 1 without the owner's personal name or photo.
+Open the site and choose **Save card image** to download a high-resolution, 300 DPI portrait PNG, or choose **Print** for a direct print dialog. Cards are portrait ID-1 / credit-card size (53.98 × 85.6 mm) with a prominent QR code. For print shops, ask them to print at actual size / 100% without cropping. The bike card displays `bike.makeModel`, `bike.registration`, and up to three numbered bike emergency contacts without the owner's personal name or photo.
 
 ## Publish
 
