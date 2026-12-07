@@ -10,7 +10,7 @@ Edit `site/data/emergency.json`. To add Rangaraju's phone number, update `profil
 | --- | --- | --- |
 | Rangaraju's card and profile | `profiles[0]` | `phone.display`, `phone.tel`, `emergencyContacts` |
 | Lekhana's card and profile | `profiles[1]` | `phone.display`, `phone.tel`, `emergencyContacts` |
-| Bike details and bike contacts | `bike` | `makeModel`, `registration`, `phone`, `emergencyContacts` |
+| Bike details and bike contacts | `bike` | `makeModel`, `registration`, `ownerContact`, `emergencyContacts` |
 
 Each person and the bike have separate `emergencyContacts` arrays with contacts 1, 2, and 3. Fill each contact's `name`, `relation`, `phone`, and `tel`. Use a full international number in `tel`, such as `+911234567890`. The printable cards show contact 1; the page shows all three. To add contact 4, copy a contact object and change its `number` to `4`.
 
@@ -22,7 +22,7 @@ The document entries in the JSON point to copies under `site/documents/`. Replac
 
 ## Print and QR
 
-Open the site and choose **Save card image** to download a high-resolution, 300 DPI portrait PNG, or choose **Print** for a direct print dialog. Cards are portrait ID-1 / credit-card size (53.98 × 85.6 mm) with a prominent QR code. For print shops, ask them to print at actual size / 100% without cropping. The bike card displays `bike.makeModel`, `bike.registration`, and up to three numbered bike emergency contacts without the owner's personal name or photo.
+Open the site and choose **Save card image** for a high-resolution, 300 DPI PNG, or choose **Print**. Personal cards are portrait ID-1 size (53.98 × 85.6 mm) with large QR codes. The bike sticker is a slim landscape card (85.6 × 34 mm) with a large bike QR and only the owner's name and phone number. Print at actual size / 100% without cropping. Each QR opens only its matching profile; the bike QR opens bike details and documents.
 
 ## Publish
 

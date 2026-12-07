@@ -17,13 +17,9 @@ const card = (profile, bike = null) => {
   const label = isBike ? "BIKE EMERGENCY CARD" : "IN CASE OF EMERGENCY";
   const action = isBike ? `IN CASE OF EMERGENCY • CALL ${ownerContact.name || "RANGARAJU"}` : "Please scan the QR and contact";
   const id = isBike ? "bike-card" : `${profile.id}-card`;
-  return `<div class="card-item" id="${id}-item"><article class="id-card ${isBike ? "bike-card" : "person-card"}" id="${id}">
-    <div class="card-top"><span>${isBike ? "MOTORCYCLE EMERGENCY ID" : "PERSONAL EMERGENCY ID"}</span><span class="card-mark">ICE</span></div>
-    <p class="scan-instruction">${action}</p>
-    ${isBike ? `<div class="bike-identity"><p class="eyebrow">MOTORCYCLE</p><h2>${escapeHTML(bike.makeModel || "Motorcycle")}</h2><p class="plate-label">REGISTRATION NUMBER</p><p class="registration-chip">${escapeHTML(bike.registration || "[Registration]")}</p></div>` : `<div class="portrait-photo-wrap">${profile.photo ? `<img class="photo-slot" src="${escapeHTML(profile.photo)}" alt="${escapeHTML(title)} profile photo">` : `<div class="photo-slot photo-empty" role="img" aria-label="Photo placeholder"><span>ADD PHOTO</span></div>`}</div><div class="identity-details"><p class="eyebrow">CARDHOLDER</p><h2>${escapeHTML(title)}</h2><p class="field-label">PHONE NUMBER</p><p class="field-value">${phoneLink(cardPhone)}</p></div>`}
-    <div class="qr-wrap">${qrImage(isBike ? "bike" : profile.id, title, isBike)}<p>${isBike ? "SCAN TO OPEN BIKE DETAILS" : `SCAN TO OPEN ${escapeHTML(title.toUpperCase())}'S PROFILE`}</p></div>
-    ${isBike ? `<div class="bike-owner-contact"><span>${escapeHTML(ownerContact.label || "OWNER PHONE NUMBER")}</span><strong>${escapeHTML(ownerContact.name || "Rangaraju")}</strong>${phoneLink({display:ownerContact.phone,tel:ownerContact.tel},"[Phone number]")}</div><div class="bike-contact-panel"><div class="bike-contact-title">EMERGENCY CONTACTS</div><div class="bike-contact-list">${cardContacts.slice(0,3).map(contact => `<div class="bike-contact-row"><span class="bike-contact-number">${String(contact.number).padStart(2,"0")}</span><div><strong>${escapeHTML(contact.name || "[Name]")}</strong><span>${escapeHTML(contact.relation || "[Relationship]")}</span></div>${phoneLink({display:contact.phone,tel:contact.tel},"[Contact number]")}</div>`).join("")}</div></div>` : `<div class="front-contact"><span class="contact-chip">01</span><div><strong>${escapeHTML(firstContact.name || "[Emergency contact name]")}</strong><span>${escapeHTML(firstContact.relation || "[Relationship]")}</span></div>${phoneLink({display:firstContact.phone,tel:firstContact.tel},"[Contact number]")}</div>`}
-    <div class="card-footer">IN CASE OF EMERGENCY <span>SCAN • CALL • HELP</span></div>
+  return `<div class="card-item ${isBike ? "bike-card-item" : "person-card-item"}" id="${id}-item"><article class="id-card ${isBike ? "bike-card" : "person-card"}" id="${id}">
+    <div class="card-top"><span>${isBike ? "MOTORCYCLE EMERGENCY" : "PERSONAL EMERGENCY ID"}</span>${!isBike ? `<span class="card-mark">ICE</span>` : ""}</div>
+    ${isBike ? `<div class="bike-sticker-body"><div class="bike-owner-contact"><strong class="bike-scan-heading">IN CASE OF EMERGENCY<br>PLEASE SCAN</strong><span>OWNER PHONE NUMBER</span><strong>${escapeHTML(ownerContact.name || "Rangaraju")}</strong>${phoneLink({display:ownerContact.phone,tel:ownerContact.tel},"[Phone number]")}</div><div class="qr-wrap">${qrImage("bike", title, true)}</div></div>` : `<p class="scan-instruction">${action}</p><div class="portrait-photo-wrap">${profile.photo ? `<img class="photo-slot" src="${escapeHTML(profile.photo)}" alt="${escapeHTML(title)} profile photo">` : `<div class="photo-slot photo-empty" role="img" aria-label="Photo placeholder"><span>ADD PHOTO</span></div>`}</div><div class="identity-details"><p class="eyebrow">CARDHOLDER</p><h2>${escapeHTML(title)}</h2><p class="field-label">PHONE NUMBER</p><p class="field-value">${phoneLink(cardPhone)}</p></div><div class="qr-wrap">${qrImage(profile.id, title)}<p>SCAN TO OPEN ${escapeHTML(title.toUpperCase())}'S PROFILE</p></div><div class="front-contact"><span class="contact-chip">01</span><div><strong>${escapeHTML(firstContact.name || "[Emergency contact name]")}</strong><span>${escapeHTML(firstContact.relation || "[Relationship]")}</span></div>${phoneLink({display:firstContact.phone,tel:firstContact.tel},"[Contact number]")}</div><div class="card-footer">IN CASE OF EMERGENCY <span>SCAN • CALL • HELP</span></div>`}
   </article><div class="card-actions"><button class="print-button" type="button" data-download="${isBike ? "bike" : profile.id}">Save card image</button><button class="print-button" type="button" data-print="${isBike ? "bike" : profile.id}">Print</button></div></div>`;
 };
 const documentList = docs => docs.length ? `<div class="document-grid">${docs.map(doc => doc.file ? `<a class="document-link" href="${escapeHTML(doc.file)}" target="_blank" rel="noopener"><span class="doc-type">${escapeHTML(doc.type || "FILE")}</span><span class="doc-copy"><strong>${escapeHTML(doc.title)}</strong><small>${escapeHTML(doc.category || "Document")}</small></span><span class="doc-open" aria-hidden="true">↗</span></a>` : `<div class="document-link unavailable"><span class="doc-type">${escapeHTML(doc.type || "FILE")}</span><span class="doc-copy"><strong>${escapeHTML(doc.title)}</strong><small>${escapeHTML(doc.category || "Document")} · file not found yet</small></span></div>`).join("")}</div>` : `<p class="empty-value">No documents added.</p>`;
@@ -42,8 +38,30 @@ const drawWrapped = (ctx, text, x, y, maxWidth, lineHeight, maxLines = 2) => {
   lines.forEach((part,index) => ctx.fillText(part,x,y+index*lineHeight));
   return lines.length;
 };
+async function downloadBikeStickerImage(data) {
+  const owner=data.bike.ownerContact||{name:"Rangaraju",phone:"+919154644777"};
+  const qr=await loadImage("./qr-bike.png");
+  const canvas=document.createElement("canvas"),width=856,height=340;
+  canvas.width=1011;canvas.height=402;
+  const ctx=canvas.getContext("2d");ctx.scale(canvas.width/width,canvas.height/height);
+  const roundRect=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect(x,y,w,h,r);};
+  ctx.fillStyle="#fbfaf5";roundRect(0,0,width,height,26);ctx.fill();
+  ctx.save();roundRect(0,0,width,height,26);ctx.clip();
+  const wash=ctx.createLinearGradient(0,0,width,height);wash.addColorStop(0,"#fffefa");wash.addColorStop(1,"#edf2e9");ctx.fillStyle=wash;ctx.fillRect(0,0,width,height);
+  ctx.fillStyle="#173f33";ctx.fillRect(0,0,width,12);
+  ctx.textAlign="left";ctx.fillStyle="#b75430";ctx.font="900 27px system-ui";ctx.fillText("IN CASE OF EMERGENCY",42,74);
+  ctx.fillStyle="#8e432f";ctx.font="900 27px system-ui";ctx.fillText("PLEASE SCAN",42,108);
+  ctx.fillStyle="#8c563a";ctx.font="800 14px system-ui";ctx.fillText("OWNER PHONE NUMBER",48,171);
+  ctx.fillStyle="#18392e";ctx.font="500 47px Georgia";ctx.fillText(owner.name||"Rangaraju",48,222);
+  ctx.fillStyle="#173f33";ctx.font="800 31px system-ui";ctx.fillText(owner.phone||"+919154644777",48,271);
+  ctx.fillStyle="#fff";roundRect(518,10,328,320,17);ctx.fill();ctx.strokeStyle="#c7aa60";ctx.lineWidth=3;ctx.stroke();
+  ctx.imageSmoothingEnabled=false;ctx.drawImage(qr,527,19,310,310);ctx.imageSmoothingEnabled=true;
+  ctx.fillStyle="#d3c486";ctx.fillRect(0,height-9,width,9);ctx.restore();
+  canvas.toBlob(async blob=>{if(!blob){alert("Could not create the bike card image. Try again.");return;}const png=await addPngPrintDensity(blob,300);const a=document.createElement("a");a.href=URL.createObjectURL(png);a.download="bike-emergency-sticker.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);},"image/png");
+}
 async function downloadCardImage(key) {
   const data = window.emergencyData;
+  if (key === "bike") return downloadBikeStickerImage(data);
   const profile = data.profiles.find(item => item.id === key) || data.profiles.find(item => item.id === data.bike.ownerProfileId);
   const isBike = key === "bike", bike = isBike ? data.bike : null;
   const contacts = isBike ? (bike.emergencyContacts || profile.emergencyContacts) : profile.emergencyContacts;
@@ -73,19 +91,19 @@ async function downloadCardImage(key) {
     ctx.fillStyle="#463a20"; ctx.font="800 21px ui-monospace,monospace"; ctx.fillText(bike.registration||"[Registration]",270,304);
   } else {
     const photo=profile.photo?await loadImage(profile.photo).catch(()=>null):null;
-    ctx.save(); ctx.beginPath(); ctx.arc(270,220,72,0,Math.PI*2); ctx.clip();
-    if(photo){ const s=Math.max(144/photo.width,144/photo.height), w=photo.width*s,h=photo.height*s; ctx.drawImage(photo,270-w/2,220-h/2,w,h); }
-    else { ctx.fillStyle="#e5ebe2"; ctx.fillRect(198,148,144,144); ctx.fillStyle="#718078"; ctx.font="700 14px system-ui"; ctx.fillText("ADD PHOTO",270,225); }
-    ctx.restore(); ctx.strokeStyle="#c8d2c8"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(270,220,74,0,Math.PI*2); ctx.stroke();
-    ctx.fillStyle="#7c8a80"; ctx.font="800 13px system-ui"; ctx.fillText("CARDHOLDER",270,322);
-    ctx.fillStyle="#18392e"; ctx.font="500 39px Georgia"; drawWrapped(ctx,cardName,270,370,460,42,1);
-    ctx.fillStyle="#718078"; ctx.font="800 12px system-ui"; ctx.fillText("PHONE NUMBER",270,399);
-    ctx.fillStyle=phone?.display?"#235a43":"#819087"; ctx.font="700 19px system-ui"; ctx.fillText(phone?.display || "PHONE NUMBER TO BE ADDED",270,424);
+    ctx.save(); ctx.beginPath(); ctx.arc(270,210,60,0,Math.PI*2); ctx.clip();
+    if(photo){ const s=Math.max(120/photo.width,120/photo.height), w=photo.width*s,h=photo.height*s; ctx.drawImage(photo,270-w/2,210-h/2,w,h); }
+    else { ctx.fillStyle="#e5ebe2"; ctx.fillRect(210,150,120,120); ctx.fillStyle="#718078"; ctx.font="700 12px system-ui"; ctx.fillText("ADD PHOTO",270,215); }
+    ctx.restore(); ctx.strokeStyle="#c8d2c8"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(270,210,62,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle="#7c8a80"; ctx.font="800 13px system-ui"; ctx.fillText("CARDHOLDER",270,286);
+    ctx.fillStyle="#18392e"; ctx.font="500 39px Georgia"; drawWrapped(ctx,cardName,270,330,460,42,1);
+    ctx.fillStyle="#718078"; ctx.font="800 12px system-ui"; ctx.fillText("PHONE NUMBER",270,357);
+    ctx.fillStyle=phone?.display?"#235a43":"#819087"; ctx.font="700 19px system-ui"; ctx.fillText(phone?.display || "PHONE NUMBER TO BE ADDED",270,383);
   }
-  const qr=await loadImage(qrPath); const qrSize=isBike?220:210, qrY=isBike?330:482;
+  const qr=await loadImage(qrPath); const qrSize=300, qrY=466;
   ctx.fillStyle="#fff"; roundRect((width-qrSize-20)/2,qrY-10,qrSize+20,qrSize+20,14); ctx.fill(); ctx.strokeStyle="#d8dfd5"; ctx.lineWidth=2; ctx.stroke(); ctx.imageSmoothingEnabled=false; ctx.drawImage(qr,(width-qrSize)/2,qrY,qrSize,qrSize); ctx.imageSmoothingEnabled=true;
   ctx.fillStyle="#536a5d"; ctx.font="800 12px system-ui"; ctx.fillText(isBike?"SCAN TO OPEN BIKE DETAILS":`SCAN TO OPEN ${cardName.toUpperCase()}'S PROFILE`,270,qrY+qrSize+27);
-  const rowY=qrY+qrSize+47;
+  const rowY=414;
   if(isBike){
     ctx.fillStyle="#fff8e7"; roundRect(36,rowY,468,48,10); ctx.fill(); ctx.strokeStyle="#c7aa60"; ctx.lineWidth=2; ctx.stroke();
     ctx.textAlign="left"; ctx.fillStyle="#8c563a"; ctx.font="800 10px system-ui"; ctx.fillText("OWNER PHONE NUMBER",50,rowY+16);
@@ -122,6 +140,14 @@ async function addPngPrintDensity(blob,dpi){
   return new Blob([bytes.slice(0,ihdrEnd),chunk,bytes.slice(ihdrEnd)],{type:"image/png"});
 }
 window.addEventListener("afterprint", () => delete document.body.dataset.printCard);
+const syncProfileView = () => {
+  const anchor = location.hash.slice(1);
+  const profileId = {"rangaraju-details":"rangaraju","lekhana-details":"lekhana","bike-details":"bike"}[anchor];
+  if (profileId) document.body.dataset.profileView = profileId;
+  else delete document.body.dataset.profileView;
+  if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({block:"start"}));
+};
+window.addEventListener("hashchange", syncProfileView);
 document.addEventListener("click", event => {
   const button = event.target.closest("[data-print]");
   if (button) printCard(button.dataset.print);
@@ -137,10 +163,7 @@ fetch("./data/emergency.json", {cache:"no-store"})
     const owner = profiles.find(profile => profile.id === data.bike?.ownerProfileId) || profiles[0];
     document.querySelector("#cards").innerHTML = profiles.map(profile => card(profile)).join("") + (data.bike && owner ? card(owner, data.bike) : "");
     document.querySelector("#details").innerHTML = profiles.map(detailPanel).join("") + (data.bike && owner ? bikePanel(data.bike, owner) : "");
-    const anchor = location.hash.slice(1);
-    const profileId = {"rangaraju-details":"rangaraju","lekhana-details":"lekhana","bike-details":"bike"}[anchor];
-    if (profileId) document.body.dataset.profileView = profileId;
-    if (anchor) requestAnimationFrame(() => document.getElementById(anchor)?.scrollIntoView({block:"start"}));
+    syncProfileView();
     const urgent = data.emergencyNumber;
     if (urgent?.display && urgent?.tel) {
       const link = document.querySelector(".urgent a");

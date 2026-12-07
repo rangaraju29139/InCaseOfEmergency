@@ -122,3 +122,59 @@ body[data-profile-view="bike"] #bike-details{display:block}
 body[data-profile-view] #bike-details{grid-column:auto}
 
 @media(max-width:640px){.cards{grid-template-columns:1fr}.card-item{width:100%}.id-card{width:min(100%,258px);padding:14px 13px 11px;border-radius:17px}.qr-image{width:92px;height:92px}.bike-card .qr-image{width:94px;height:94px}.portrait-photo-wrap{width:56px;height:63px}}
+
+/* Use the printable portrait card area for a scannable QR. */
+.person-card .qr-image{width:132px;height:132px}
+.person-card .qr-wrap{margin:7px 0 5px;gap:5px}
+.person-card .qr-wrap p{font-size:6px;letter-spacing:.07em}
+.person-card .portrait-photo-wrap{width:62px;height:72px;margin-bottom:4px}
+.person-card .card-footer{margin-top:auto}
+
+/* Wide, low profile for a visible motorcycle sticker. */
+.bike-card-item{grid-column:span 1}
+.bike-card{width:min(100%,420px);aspect-ratio:2.52/1;padding:8px 11px;border:2px solid #b75430;border-radius:14px;align-items:stretch;background:linear-gradient(112deg,#fff5dc 0%,#fffefa 58%,#eef2e9 100%)}
+.bike-card:before{height:5px;background:linear-gradient(90deg,#a84629,#dfaa37,#173f33)}
+.bike-card .card-top{display:none}
+.bike-sticker-body{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:9px;align-items:center;flex:1;width:100%;min-height:0}
+.bike-card .bike-owner-contact{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;width:100%;margin:0;padding:8px 9px;border:1px solid #d5b359;border-left:5px solid #b75430;border-radius:8px;background:#fff8e7}
+.bike-card .bike-owner-contact .bike-scan-heading{font:900 12px/1.12 system-ui,sans-serif;letter-spacing:.025em;color:#fff;background:#a84629;border-radius:5px;padding:5px 7px;margin-bottom:2px}
+.bike-card .bike-owner-contact span{font-size:7px;letter-spacing:.1em}
+.bike-card .bike-owner-contact strong:not(.bike-scan-heading){font:500 23px/1.05 Georgia,serif}
+.bike-card .bike-owner-contact a{font-size:12px;font-weight:900}
+.bike-card .qr-wrap{margin:0;gap:3px}
+.bike-card .qr-image{width:124px;height:124px;padding:3px;border:2px solid #173f33;border-radius:5px}
+.bike-card .qr-wrap p{font-size:5px;letter-spacing:.05em;text-align:center}
+.bike-card .card-footer{display:none}
+@media(max-width:640px){
+  .bike-card{width:min(100%,390px);padding:8px 9px;aspect-ratio:2.52/1}
+  .bike-sticker-body{grid-template-columns:minmax(0,1fr) 122px;gap:7px}
+  .bike-card .bike-owner-contact{gap:3px;padding:6px 7px}
+  .bike-card .bike-owner-contact strong:not(.bike-scan-heading){font-size:18px}
+  .bike-card .bike-owner-contact a{font-size:10px}
+  .bike-card .bike-owner-contact .bike-scan-heading{font-size:10px}
+  .bike-card .qr-image{width:116px;height:116px}
+  .person-card .qr-image{width:124px;height:124px}
+}
+@media print{
+  @page bike-sticker{size:85.6mm 34mm;margin:0}
+  html:has(body[data-print-card="bike"]){width:85.6mm!important;height:34mm!important}
+  body[data-print-card="bike"]{page:bike-sticker;width:85.6mm!important;height:34mm!important}
+  body[data-print-card="bike"] main{width:85.6mm!important;height:34mm!important;margin:0!important;padding:0!important}
+  body[data-print-card="bike"] .cards{display:block!important;width:85.6mm!important;height:34mm!important}
+  body[data-print-card="bike"] #bike-card-item{display:flex!important;width:85.6mm!important;height:34mm!important;margin:0!important}
+  body[data-print-card="bike"] #bike-card{display:flex!important;position:absolute!important;left:0!important;top:0!important;width:85.6mm!important;height:34mm!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important;padding:1.5mm 2mm!important;border:0!important;border-radius:0!important;box-shadow:none!important;overflow:hidden!important}
+  body[data-print-card="bike"] #bike-card:before{height:1.2mm!important;background:linear-gradient(90deg,#a84629,#dfaa37,#173f33)!important}
+  body[data-print-card="bike"] #bike-card .card-top{display:none!important}
+  body[data-print-card="bike"] #bike-card .bike-sticker-body{grid-template-columns:minmax(0,1fr) 31.5mm!important;gap:1mm!important}
+  body[data-print-card="bike"] #bike-card .bike-owner-contact{gap:.5mm!important;padding:.8mm 1.3mm!important}
+  body[data-print-card="bike"] #bike-card .bike-owner-contact .bike-scan-heading{font-size:6pt!important;padding:.7mm 1mm!important}
+  body[data-print-card="bike"] #bike-card .bike-owner-contact span{font-size:4.2pt!important}
+  body[data-print-card="bike"] #bike-card .bike-owner-contact strong:not(.bike-scan-heading){font-size:12pt!important}
+  body[data-print-card="bike"] #bike-card .bike-owner-contact a{font-size:7.5pt!important}
+  body[data-print-card="bike"] #bike-card .qr-image{width:31mm!important;height:31mm!important;padding:.3mm!important;border:1px solid #173f33!important}
+  body[data-print-card="bike"] #bike-card .qr-wrap p{font-size:3.5pt!important}
+  .person-card .qr-image{width:35mm!important;height:35mm!important;padding:.5mm!important}
+  .person-card .qr-wrap{margin:1mm 0!important;gap:.7mm!important}
+  .person-card .portrait-photo-wrap{width:16mm!important;height:18mm!important}
+  .person-card .qr-wrap p{font-size:4pt!important}
+}
