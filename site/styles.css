@@ -54,3 +54,32 @@
   .front-contact{grid-template-columns:6mm minmax(0,1fr) auto!important;gap:.7mm!important;min-height:6mm!important;padding-top:.8mm!important}.contact-chip{font-size:3.8pt!important;padding:.7mm .3mm!important}.front-contact strong{font-size:4.5pt!important}.front-contact div span{font-size:3.7pt!important}.front-contact a,.front-contact .empty-value{font-size:3.8pt!important;white-space:nowrap!important}
   .card-footer{font-size:3.5pt!important;margin-top:.8mm!important;padding-top:.8mm!important}.card-actions,.print-button{display:none!important}
 }
+.bike-identity{width:100%;text-align:center;margin:clamp(24px,9%,42px) 0 4px}
+.bike-identity .eyebrow{font-size:7px;margin:0 0 4px}
+.bike-identity h2{font:500 clamp(17px,5.2vw,22px)/1.05 Georgia,serif;letter-spacing:-.02em;color:#20352c;margin:0 auto 7px;overflow-wrap:anywhere}
+.plate-label{font-size:6px;letter-spacing:.1em;font-weight:850;color:#718078;margin:0 0 2px}
+.registration-chip{display:inline-block;border:1px solid #c7aa60;border-radius:5px;background:#fffdf7;color:#463a20;font:800 10px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em;padding:4px 9px;margin:0}
+.bike-card .qr-wrap{margin:auto 0 7px}
+.bike-card .qr-image{width:102px;height:102px}
+.bike-card .qr-wrap p{font-size:5px}
+.front-contact.bike-contact{grid-template-columns:24px minmax(0,1fr) auto;min-height:47px;padding:6px;border:1px solid #d8c58a;border-radius:7px;background:#f7f1df;gap:5px}
+.bike-contact .contact-chip{width:22px;height:22px;border-radius:50%;background:#173f33;color:#fff;font-size:10px;display:grid;place-items:center;padding:0}
+.bike-contact div small{display:block;color:#8c563a;font-size:5px;line-height:1.1;font-weight:900;letter-spacing:.07em;margin-bottom:2px}
+.bike-contact strong{font-size:9px}.bike-contact div span{font-size:7px}.bike-contact a,.bike-contact .empty-value{font-size:7px;font-weight:850;color:#173f33}
+.bike-card .card-footer{margin-top:5px}
+@media(max-width:640px){.bike-card .qr-image{width:84px;height:84px}.registration-chip{font-size:8px}.front-contact.bike-contact{min-height:42px;grid-template-columns:20px minmax(0,1fr) auto;padding:4px;gap:3px}.bike-contact .contact-chip{width:19px;height:19px;font-size:9px}.bike-contact a,.bike-contact .empty-value{font-size:5px}}
+@media(max-width:390px){.bike-card .qr-image{width:102px;height:102px}.registration-chip{font-size:10px}.front-contact.bike-contact{min-height:47px;grid-template-columns:24px minmax(0,1fr) auto;padding:6px;gap:5px}.bike-contact .contact-chip{width:22px;height:22px;font-size:10px}.bike-contact a,.bike-contact .empty-value{font-size:7px}}
+@media print{
+  .bike-identity{margin:4mm 0 1mm!important}
+  .bike-identity .eyebrow{font-size:4pt!important;margin-bottom:.5mm!important}
+  .bike-identity h2{font-size:10pt!important;line-height:1.05!important;margin:0 auto 1mm!important}
+  .plate-label{font-size:3.6pt!important;margin-bottom:.4mm!important}
+  .registration-chip{font-size:6.6pt!important;padding:.8mm 1.5mm!important;border-radius:1mm!important}
+  .bike-card .qr-wrap{margin:auto 0 1mm!important}
+  .bike-card .qr-image{width:24mm!important;height:24mm!important}
+  .bike-card .qr-wrap p{font-size:3.6pt!important}
+  .front-contact.bike-contact{grid-template-columns:6mm minmax(0,1fr) auto!important;min-height:13mm!important;padding:1.2mm!important;border-radius:1mm!important;gap:1mm!important}
+  .bike-contact .contact-chip{width:5mm!important;height:5mm!important;font-size:5pt!important}
+  .bike-contact div small{font-size:3.5pt!important;margin-bottom:.4mm!important}
+  .bike-contact strong{font-size:5pt!important}.bike-contact div span{font-size:4pt!important}.bike-contact a,.bike-contact .empty-value{font-size:4.2pt!important;white-space:nowrap!important}
+}

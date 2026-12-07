@@ -12,17 +12,16 @@ const card = (profile, bike = null) => {
   const cardContacts = isBike ? (bike.emergencyContacts || profile.emergencyContacts) : profile.emergencyContacts;
   const firstContact = cardContacts?.[0] || {number:1,name:"",relation:"",phone:"",tel:""};
   const cardPhone = isBike && (bike.phone?.display || bike.phone?.tel) ? bike.phone : profile.phone;
-  const title = isBike ? "Rangaraju" : profile.name;
-  const label = isBike ? "BIKE EMERGENCY" : "IN CASE OF EMERGENCY";
-  const action = isBike ? "Bike issue? Please scan and contact Rangaraju" : "Please scan the QR and contact";
+  const title = profile.name;
+  const label = isBike ? "BIKE EMERGENCY CARD" : "IN CASE OF EMERGENCY";
+  const action = isBike ? `IN CASE OF EMERGENCY • CONTACT ${firstContact.name || "RAVITEJA"}` : "Please scan the QR and contact";
   const id = isBike ? "bike-card" : `${profile.id}-card`;
   return `<div class="card-item" id="${id}-item"><article class="id-card ${isBike ? "bike-card" : "person-card"}" id="${id}">
     <div class="card-top"><span>PERSONAL EMERGENCY ID</span><span class="card-mark">ICE</span></div>
     <p class="scan-instruction">${action}</p>
-    <div class="portrait-photo-wrap">${profile.photo ? `<img class="photo-slot" src="${escapeHTML(profile.photo)}" alt="${escapeHTML(title)} profile photo">` : `<div class="photo-slot photo-empty" role="img" aria-label="Photo placeholder"><span>ADD PHOTO</span></div>`}</div>
-    <div class="identity-details"><p class="eyebrow">${isBike ? "RIDER / OWNER" : "CARDHOLDER"}</p><h2>${escapeHTML(title)}</h2>${isBike && (bike.makeModel || bike.registration) ? `<p class="bike-meta">${escapeHTML([bike.makeModel,bike.registration].filter(Boolean).join(" · "))}</p>` : ""}<p class="field-label">PHONE NUMBER</p><p class="field-value">${phoneLink(cardPhone)}</p></div>
+    ${isBike ? `<div class="bike-identity"><p class="eyebrow">MOTORCYCLE</p><h2>${escapeHTML(bike.makeModel || "Motorcycle")}</h2><p class="plate-label">REGISTRATION NUMBER</p><p class="registration-chip">${escapeHTML(bike.registration || "[Registration]")}</p></div>` : `<div class="portrait-photo-wrap">${profile.photo ? `<img class="photo-slot" src="${escapeHTML(profile.photo)}" alt="${escapeHTML(title)} profile photo">` : `<div class="photo-slot photo-empty" role="img" aria-label="Photo placeholder"><span>ADD PHOTO</span></div>`}</div><div class="identity-details"><p class="eyebrow">CARDHOLDER</p><h2>${escapeHTML(title)}</h2><p class="field-label">PHONE NUMBER</p><p class="field-value">${phoneLink(cardPhone)}</p></div>`}
     <div class="qr-wrap">${qrImage(isBike ? "bike" : profile.id)}<p>SCAN FOR EMERGENCY DETAILS</p></div>
-    <div class="front-contact"><span class="contact-chip">01</span><div><strong>${escapeHTML(firstContact.name || "[Emergency contact name]")}</strong><span>${escapeHTML(firstContact.relation || "[Relationship]")}</span></div>${phoneLink({display:firstContact.phone,tel:firstContact.tel},"[Contact number]")}</div>
+    <div class="front-contact ${isBike ? "bike-contact" : ""}"><span class="contact-chip">${isBike ? "☎" : "01"}</span><div>${isBike ? `<small>EMERGENCY CONTACT</small>` : ""}<strong>${escapeHTML(firstContact.name || "[Emergency contact name]")}</strong><span>${escapeHTML(firstContact.relation || "[Relationship]")}</span></div>${phoneLink({display:firstContact.phone,tel:firstContact.tel},"[Contact number]")}</div>
     <div class="card-footer">IN CASE OF EMERGENCY <span>SCAN • CALL • HELP</span></div>
   </article><div class="card-actions"><button class="print-button" type="button" data-download="${isBike ? "bike" : profile.id}">Save card image</button><button class="print-button" type="button" data-print="${isBike ? "bike" : profile.id}">Print</button></div></div>`;
 };
@@ -63,26 +62,41 @@ async function downloadCardImage(key) {
   ctx.beginPath(); ctx.arc(466,53,25,0,Math.PI*2); ctx.fillStyle="#f8f1d9"; ctx.fill(); ctx.strokeStyle="#c7aa60"; ctx.lineWidth=2; ctx.stroke();
   ctx.fillStyle="#604c20"; ctx.textAlign="center"; ctx.font="700 15px Georgia"; ctx.fillText("ICE",466,58);
   ctx.textAlign="center"; ctx.fillStyle=isBike?"#8e432f":"#173f33"; roundRect(36,84,468,37,10); ctx.fill();
-  ctx.fillStyle="#fff"; ctx.font="800 14px system-ui"; ctx.fillText(isBike?"BIKE ISSUE? SCAN & CONTACT":"IN CASE OF EMERGENCY • PLEASE SCAN",270,108);
-  const photo=profile.photo?await loadImage(profile.photo).catch(()=>null):null;
-  ctx.save(); ctx.beginPath(); ctx.arc(270,220,72,0,Math.PI*2); ctx.clip();
-  if(photo){ const s=Math.max(144/photo.width,144/photo.height), w=photo.width*s,h=photo.height*s; ctx.drawImage(photo,270-w/2,220-h/2,w,h); }
-  else { ctx.fillStyle="#e5ebe2"; ctx.fillRect(198,148,144,144); ctx.fillStyle="#718078"; ctx.font="700 14px system-ui"; ctx.fillText("ADD PHOTO",270,225); }
-  ctx.restore(); ctx.strokeStyle="#c8d2c8"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(270,220,74,0,Math.PI*2); ctx.stroke();
-  ctx.fillStyle="#7c8a80"; ctx.font="800 13px system-ui"; ctx.fillText(isBike?"RIDER / OWNER":"CARDHOLDER",270,322);
-  ctx.fillStyle="#18392e"; ctx.font="500 39px Georgia"; drawWrapped(ctx,cardName,270,370,460,42,1);
-  let nextY=399;
-  if(isBike){ ctx.fillStyle="#536a5d"; ctx.font="700 16px system-ui"; drawWrapped(ctx,[bike.makeModel,bike.registration].filter(Boolean).join(" • "),270,nextY,460,20,2); nextY+=43; }
-  ctx.fillStyle="#718078"; ctx.font="800 12px system-ui"; ctx.fillText("PHONE NUMBER",270,nextY);
-  ctx.fillStyle=phone?.display?"#235a43":"#819087"; ctx.font="700 19px system-ui"; ctx.fillText(phone?.display || "PHONE NUMBER TO BE ADDED",270,nextY+25);
-  const qr=await loadImage(qrPath); const qrSize=178, qrY=isBike?505:482;
+  ctx.fillStyle="#fff"; ctx.font="800 14px system-ui"; ctx.fillText(isBike?`IN CASE OF EMERGENCY • CONTACT ${contact.name||"RAVITEJA"}`:"IN CASE OF EMERGENCY • PLEASE SCAN",270,108);
+  if(isBike){
+    ctx.fillStyle="#7c8a80"; ctx.font="800 13px system-ui"; ctx.fillText("MOTORCYCLE",270,190);
+    ctx.fillStyle="#18392e"; ctx.font="500 30px Georgia"; drawWrapped(ctx,bike.makeModel||"Motorcycle",270,232,460,34,2);
+    ctx.fillStyle="#718078"; ctx.font="800 12px system-ui"; ctx.fillText("REGISTRATION NUMBER",270,296);
+    ctx.fillStyle="#fffdf7"; roundRect(100,308,340,43,9); ctx.fill(); ctx.strokeStyle="#c7aa60"; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle="#463a20"; ctx.font="800 21px ui-monospace,monospace"; ctx.fillText(bike.registration||"[Registration]",270,336);
+  } else {
+    const photo=profile.photo?await loadImage(profile.photo).catch(()=>null):null;
+    ctx.save(); ctx.beginPath(); ctx.arc(270,220,72,0,Math.PI*2); ctx.clip();
+    if(photo){ const s=Math.max(144/photo.width,144/photo.height), w=photo.width*s,h=photo.height*s; ctx.drawImage(photo,270-w/2,220-h/2,w,h); }
+    else { ctx.fillStyle="#e5ebe2"; ctx.fillRect(198,148,144,144); ctx.fillStyle="#718078"; ctx.font="700 14px system-ui"; ctx.fillText("ADD PHOTO",270,225); }
+    ctx.restore(); ctx.strokeStyle="#c8d2c8"; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(270,220,74,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle="#7c8a80"; ctx.font="800 13px system-ui"; ctx.fillText("CARDHOLDER",270,322);
+    ctx.fillStyle="#18392e"; ctx.font="500 39px Georgia"; drawWrapped(ctx,cardName,270,370,460,42,1);
+    ctx.fillStyle="#718078"; ctx.font="800 12px system-ui"; ctx.fillText("PHONE NUMBER",270,399);
+    ctx.fillStyle=phone?.display?"#235a43":"#819087"; ctx.font="700 19px system-ui"; ctx.fillText(phone?.display || "PHONE NUMBER TO BE ADDED",270,424);
+  }
+  const qr=await loadImage(qrPath); const qrSize=isBike?210:178, qrY=isBike?380:482;
   ctx.fillStyle="#fff"; roundRect((width-qrSize-20)/2,qrY-10,qrSize+20,qrSize+20,14); ctx.fill(); ctx.strokeStyle="#d8dfd5"; ctx.lineWidth=2; ctx.stroke(); ctx.imageSmoothingEnabled=false; ctx.drawImage(qr,(width-qrSize)/2,qrY,qrSize,qrSize); ctx.imageSmoothingEnabled=true;
   ctx.fillStyle="#536a5d"; ctx.font="800 12px system-ui"; ctx.fillText("SCAN FOR EMERGENCY DETAILS",270,qrY+qrSize+27);
-  const rowY=qrY+qrSize+47; ctx.strokeStyle="#dce2d9"; ctx.beginPath(); ctx.moveTo(36,rowY); ctx.lineTo(504,rowY); ctx.stroke();
-  ctx.fillStyle="#f1ead4"; roundRect(36,rowY+13,39,30,8); ctx.fill(); ctx.fillStyle="#7e6428"; ctx.font="800 13px system-ui"; ctx.fillText("01",55.5,rowY+33);
-  ctx.textAlign="left"; ctx.fillStyle="#263e33"; ctx.font="700 17px system-ui"; drawWrapped(ctx,contact.name||"Emergency contact",91,rowY+28,245,20,1);
-  ctx.fillStyle="#718078"; ctx.font="13px system-ui"; ctx.fillText(contact.relation||"",91,rowY+47);
-  ctx.textAlign="right"; ctx.fillStyle="#235a43"; ctx.font="700 14px system-ui"; ctx.fillText(contact.phone||"",504,rowY+34);
+  const rowY=qrY+qrSize+47;
+  if(isBike){
+    ctx.fillStyle="#f7f1df"; roundRect(36,rowY,468,112,12); ctx.fill(); ctx.strokeStyle="#d8c58a"; ctx.lineWidth=2; ctx.stroke();
+    ctx.fillStyle="#8c563a"; ctx.font="800 12px system-ui"; ctx.fillText("EMERGENCY CONTACT • 01",270,rowY+25);
+    ctx.fillStyle="#173f33"; ctx.font="700 25px Georgia"; ctx.fillText(contact.name||"RaviTeja",270,rowY+58);
+    ctx.fillStyle="#61726b"; ctx.font="14px system-ui"; ctx.fillText(contact.relation||"",270,rowY+79);
+    ctx.fillStyle="#235a43"; ctx.font="800 17px system-ui"; ctx.fillText(contact.phone||"",270,rowY+101);
+  } else {
+    ctx.strokeStyle="#dce2d9"; ctx.beginPath(); ctx.moveTo(36,rowY); ctx.lineTo(504,rowY); ctx.stroke();
+    ctx.fillStyle="#f1ead4"; roundRect(36,rowY+13,39,30,8); ctx.fill(); ctx.fillStyle="#7e6428"; ctx.font="800 13px system-ui"; ctx.fillText("01",55.5,rowY+33);
+    ctx.textAlign="left"; ctx.fillStyle="#263e33"; ctx.font="700 17px system-ui"; drawWrapped(ctx,contact.name||"Emergency contact",91,rowY+28,245,20,1);
+    ctx.fillStyle="#718078"; ctx.font="13px system-ui"; ctx.fillText(contact.relation||"",91,rowY+47);
+    ctx.textAlign="right"; ctx.fillStyle="#235a43"; ctx.font="700 14px system-ui"; ctx.fillText(contact.phone||"",504,rowY+34);
+  }
   ctx.fillStyle="#173f33"; ctx.fillRect(0,height-49,width,49); ctx.textAlign="center"; ctx.fillStyle="#f7f1da"; ctx.font="800 13px system-ui"; ctx.fillText("IN CASE OF EMERGENCY",270,height-27); ctx.fillStyle="#d3c486"; ctx.font="700 10px system-ui"; ctx.fillText("SCAN  •  CALL  •  HELP",270,height-11);
   ctx.restore();
   canvas.toBlob(async blob=>{ if(!blob){alert("Could not create the card image. Try again.");return;} const png=await addPngPrintDensity(blob,300); const a=document.createElement("a"); a.href=URL.createObjectURL(png); a.download=`${isBike?"bike-":""}${profile.id}-emergency-card.png`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); },"image/png");
