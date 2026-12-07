@@ -4,7 +4,7 @@ A public GitHub Pages emergency site with credit-card-sized print layouts for Ra
 
 ## Edit contacts and details
 
-Edit `site/data/emergency.json`:
+Edit `site/data/emergency.json`. To add Rangaraju's phone number, update `profiles[0].phone.display` (the first profile object, for Rangaraju). Enter a readable number such as `+91…`; `phone.tel` can contain its international dialing form or stay empty so it is generated from `display`.
 
 | Person / use | JSON location | Fields to fill |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ The document entries in the JSON point to copies under `site/documents/`. Replac
 
 ## Print and QR
 
-Open the site and choose **Print Rangaraju card**, **Print Lekhana card**, or **Print bike sticker**. Each is formatted to 85.6 × 53.98 mm (standard ID-1 / credit-card dimensions). The larger, high-contrast QR on every card opens the site home page. Leave clear space around the QR and print at 100% / actual size.
+Open the site and choose **Save card image** to download a high-resolution, 300 DPI portrait PNG, or choose **Print** for a direct print dialog. Cards are portrait ID-1 / credit-card size (53.98 × 85.6 mm) with a prominent QR code. For print shops, ask them to print at actual size / 100% without cropping. The bike card reads its make/model and registration from `bike.makeModel` and `bike.registration`.
 
 ## Publish
 
